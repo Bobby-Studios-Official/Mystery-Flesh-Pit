@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://gw4wbvmn54un"]
 
+[ext_resource type="PackedScene" uid="uid://c2gkicltj1wht" path="res://player/character.tscn" id="1_ig7tw"]
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_d2rsb"]
 size = Vector2(10, 10)
 
@@ -15,3 +17,6 @@ mesh = SubResource("PlaneMesh_d2rsb")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1197047809]
 shape = SubResource("ConcavePolygonShape3D_7dm0k")
+
+[node name="Character" parent="." unique_id=1181081685 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0027611256, 1.0002668, 0.0033454895)

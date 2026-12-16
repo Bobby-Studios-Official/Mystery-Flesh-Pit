@@ -21,28 +21,32 @@ public partial class BodyHsm : Node
     public void Init(Player character)
     {
         _sharedData = character.SharedData;
-        foreach (var root in GetChildren().OfType<State>()) 
+        foreach (var root in GetChildren().OfType<State>())
+        {
             root.Bind(character, this);
+            PopulateHash(root);
+        }
         Transition((State)InitialState);
     }
 
-    //populate _typeState with all states and their children without overlap
-    void Register(State stateToAdd)
+    void PopulateHash(State stateToAdd)
     {
         _typeState[stateToAdd.GetType()] = stateToAdd;
-        foreach (var state in stateToAdd.States) Register(state);
+        GD.Print(stateToAdd);
+        foreach (var state in stateToAdd.States) PopulateHash(state);
     }
 
     public void Update(double dt)
     {
-        //TODO: global interrupt
+        //TODO: global interrupt on mantle
 
         //leaf to root
         for (var state = Leaf; state != null; state = state.ParentState)
         {
             if (state.CheckTransition() is State nextState)
             {
-                //transition state
+                Transition(nextState);
+                break;
             }
         }
 
@@ -57,7 +61,7 @@ public partial class BodyHsm : Node
     }
 
     //repopulate EVERYTHING on state change
-    void Transition (State target)
+    void Transition(State target)
     {
         while (target.States.Length > 0) target = target.InitialChild();
         if (target != Leaf)
@@ -71,7 +75,7 @@ public partial class BodyHsm : Node
             _buffer.Clear();
             for (var state = Leaf; state != null; state = state.ParentState) _buffer.Add(state);
             _buffer.Reverse();
-            _path = _buffer.ToArray();
+            _path = [.. _buffer];
 
             EmitSignal(SignalName.StateChanged, string.Join("/", _path.Select(state => state.Name.ToString())));
         }

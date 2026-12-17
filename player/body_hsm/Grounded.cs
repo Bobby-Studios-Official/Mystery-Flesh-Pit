@@ -1,11 +1,10 @@
 using Godot;
-using System;
-using System.Reflection.PortableExecutable;
 
 public partial class Grounded : State
 {
-    String _animState;
+    string _animState;
     AnimationNodeStateMachinePlayback _playback;
+    Vector3 _lastGroundVelocity;
 
     public override void Enter() 
         => _playback = (AnimationNodeStateMachinePlayback)Character.Tree.Get("parameters/playback");
@@ -15,9 +14,20 @@ public partial class Grounded : State
     
     public override State CheckTransition()
     {
+        if (SharedData.IsJumpPressed && SharedData.IsGrounded)
+        {
+            SharedData.TakeoffVelocity = _lastGroundVelocity;
+            return CurrentHSM.Get<JumpStart>();
+        }
         if (!SharedData.IsGrounded)
             return CurrentHSM.Get<Fall>();
         return null;
+    }
+
+    public override void Update(double delta)
+    {
+        if (SharedData.IsGrounded)
+            _lastGroundVelocity = SharedData.Velocity;
     }
 
     public override void Animate()

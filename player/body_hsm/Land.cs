@@ -2,9 +2,9 @@ using Godot;
 
 public partial class Land : State
 {
-    [Export] public float HardImpactSpeed = 9f;
+    [Export] public float HardImpactSpeed = 6f;
     [Export] public float NormalDuration = 0.8f;
-    [Export] public float HardDuration = 3f;
+    [Export] public float HardDuration = 1.2f;
     [Export] public float Damping = 20f;
 
     bool _hard;
@@ -19,7 +19,7 @@ public partial class Land : State
     public override State CheckTransition()
     {
         var done = _timer >= (_hard ? HardDuration : NormalDuration);
-        var cancel = !_hard && _timer > 0.08f && SharedData.HasMoveInput;
+        var cancel = !_hard && _timer > 0.1f && SharedData.HasMoveInput;
         return done || cancel ? CurrentHSM.Get<Grounded>() : null;
     }
 

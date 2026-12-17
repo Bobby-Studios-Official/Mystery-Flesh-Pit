@@ -30,9 +30,11 @@ public partial class Shared : Node
     [Export] public bool IsCrouched;
     [Export] public float SpeedMultiplier = 1f;
     [Export] public bool IsSprintAllowed = true;
+    [Export] public bool IsJumping;
 
     //pre-transition parameters
     public float ImpactSpeed;
+    public Vector3 TakeoffVelocity;
 
     public bool HasMoveInput => MoveDirection.LengthSquared() > 0.04f;
     public Vector3 HorizontalVelocity => new(MoveDirection.X, 0f, MoveDirection.Y);

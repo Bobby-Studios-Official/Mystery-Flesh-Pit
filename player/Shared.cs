@@ -32,6 +32,7 @@ public partial class Shared : Node
     [Export] public bool IsSprintAllowed = true;
 
     //pre-transition parameters
+    public float ImpactSpeed;
 
     public bool HasMoveInput => MoveDirection.LengthSquared() > 0.04f;
     public Vector3 HorizontalVelocity => new(MoveDirection.X, 0f, MoveDirection.Y);

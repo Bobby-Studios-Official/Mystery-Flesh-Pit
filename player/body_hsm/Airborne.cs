@@ -1,0 +1,38 @@
+using Godot;
+
+public partial class Airborne : State
+{
+    public float PeakFallSpeed { get; private set; }
+
+    AnimationNodeStateMachinePlayback _playback;
+
+    public override State InitialChild() => CurrentHSM.Get<Fall>();
+
+    public override void Enter()
+    {
+        PeakFallSpeed = 0f;
+        _playback = (AnimationNodeStateMachinePlayback)Character.Tree.Get("parameters/playback");
+    }
+
+    public override State CheckTransition()
+    {
+        if (SharedData.IsGrounded && SharedData.DesiredVelocity.Y <= 0f)
+        {
+            SharedData.ImpactSpeed = PeakFallSpeed;
+            return CurrentHSM.Get<Land>();
+        }
+        return null;
+    }
+
+    public override void Update(double delta)
+    {
+        var newVelocity = SharedData.DesiredVelocity;
+        newVelocity.Y -= Character.Gravity * (float)delta;
+        SharedData.DesiredVelocity = newVelocity;
+
+        PeakFallSpeed = Mathf.Max(PeakFallSpeed, -newVelocity.Y);
+    }
+
+    public override void Animate()
+        => _playback.Travel("Airborne");
+}

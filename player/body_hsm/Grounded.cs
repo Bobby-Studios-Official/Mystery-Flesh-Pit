@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Reflection.PortableExecutable;
 
 public partial class Grounded : State
 {
@@ -11,6 +12,13 @@ public partial class Grounded : State
 
     public override State InitialChild()
         => SharedData.HasMoveInput ? CurrentHSM.Get<Move>() : CurrentHSM.Get<Idle>();
+    
+    public override State CheckTransition()
+    {
+        if (!SharedData.IsGrounded)
+            return CurrentHSM.Get<Fall>();
+        return null;
+    }
 
     public override void Animate()
     {

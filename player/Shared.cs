@@ -23,7 +23,7 @@ public partial class Shared : Node
     [Export] public Vector3 DesiredVelocity;
     [Export] public CharacterBody3D.MotionModeEnum Motion;
     [Export] public Vector2 BlendPosition;
-    public float? DesiredBodyYaw;
+    [Export] public float DesiredBodyYaw;
 
     //pre-handoff modifiers
     [Export] public LocomotionProfile Profile;
@@ -35,5 +35,5 @@ public partial class Shared : Node
 
     public bool HasMoveInput => MoveDirection.LengthSquared() > 0.04f;
     public Vector3 HorizontalVelocity => new(MoveDirection.X, 0f, MoveDirection.Y);
-    public float YawError => Mathf.Wrap(CamYaw - BodyYaw, -Mathf.Pi, Mathf.Pi);
+    public float YawError => Mathf.Wrap(Mathf.Pi + CamYaw - BodyYaw, -Mathf.Pi, Mathf.Pi);
 }

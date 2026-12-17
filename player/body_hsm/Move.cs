@@ -5,7 +5,9 @@ using Godot;
 public partial class Move : State
 {
     public override State CheckTransition()
-        => !SharedData.HasMoveInput ? CurrentHSM.Get<Idle>() : null;
+        => !SharedData.HasMoveInput && SharedData.HorizontalVelocity.LengthSquared() < 0.01f 
+            ? CurrentHSM.Get<Idle>() 
+            : null;
     
     public override void Update(double delta)
     {
@@ -18,8 +20,8 @@ public partial class Move : State
         var horizontalVelocity = SharedData.HorizontalVelocity;
         horizontalVelocity = horizontalVelocity.Normalized() * speed;
 
-        SharedData.DesiredVelocity = horizontalVelocity.Rotated(Vector3.Up, SharedData.CamYaw);
-        SharedData.DesiredBodyYaw = SharedData.CamYaw;
+        SharedData.DesiredVelocity = horizontalVelocity.Rotated(Vector3.Up, Mathf.Pi + SharedData.CamYaw);
+        SharedData.DesiredBodyYaw = Mathf.Pi + SharedData.CamYaw;
     }
 
     public override void Animate()

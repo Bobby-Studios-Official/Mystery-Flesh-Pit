@@ -3,14 +3,21 @@ using System;
 
 public partial class Idle : State
 {
-    [Export] public float Deceleration = 25f;
+    [Export] public float Deceleration = 2.5f;
     [Export] public Vector2 AnimBlendPosition;
+
+    public override State InitialChild()
+        => Mathf.Abs(SharedData.YawError) > SharedData.Profile.TurnThreshold 
+            ? CurrentHSM.Get<TurnInPlace>() 
+            : CurrentHSM.Get<Still>();
 
     public override State CheckTransition()
         => SharedData.HasMoveInput ? CurrentHSM.Get<Move>() : null;
 
     public override void Update(double delta)
-        => SharedData.DesiredVelocity = SharedData.HorizontalVelocity.MoveToward(Vector3.Zero, Deceleration * (float)delta);
+    {
+        SharedData.DesiredVelocity = SharedData.Velocity.MoveToward(Vector3.Zero, Deceleration * (float)delta);
+    }
 
     public override void Animate()
     {

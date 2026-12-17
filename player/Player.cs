@@ -2,12 +2,15 @@ using Godot;
 
 public partial class Player : CharacterBody3D
 {
+    [ExportCategory("Classes")]
     [Export] public Shared SharedData;
     [Export] public BodyHsm CurrentHsm;
+    [Export] public CameraRig Camera;
+    [ExportCategory("Scene Tree")]
     [Export] public AnimationTree Tree;
-    [Export] public AnimationNodeStateMachinePlayback Playback; 
-    [Export] public CollisionShape3D Collider;
     [Export] public Node3D Pivot;
+    [Export] public CollisionShape3D Collider;
+    [ExportCategory("Resources")]
     [Export] public LocomotionProfile Standing;
     [Export] public LocomotionProfile Crouching;
 
@@ -25,11 +28,9 @@ public partial class Player : CharacterBody3D
         SampleInput();
         CurrentHsm.Update(delta);
 
-        if (SharedData.DesiredBodyYaw is float yaw)
-        {
-            SharedData.PivotRotation = Pivot.Rotation with { Y = yaw };
-            SharedData.PivotRotation.Y = Mathf.LerpAngle(Pivot.Rotation.Y, Mathf.Pi + SharedData.CamYaw, 0.05f);
-        }
+        var newRotation = Rotation;
+        newRotation.Y = Mathf.LerpAngle(newRotation.Y, SharedData.DesiredBodyYaw, 0.1f);
+        Rotation = newRotation;
 
         switch (SharedData.Motion)
         {
@@ -43,7 +44,7 @@ public partial class Player : CharacterBody3D
 
         SharedData.Velocity = GetRealVelocity();
         SharedData.IsGrounded = IsOnFloor();
-        SharedData.BodyYaw = SharedData.PivotRotation.Y;
+        SharedData.BodyYaw = Rotation.Y;
 
         CurrentHsm.WriteAnimation();
     }
@@ -54,5 +55,6 @@ public partial class Player : CharacterBody3D
         SharedData.IsSprintHeld = Input.IsActionPressed("sprint");
         SharedData.IsCrouchHeld = Input.IsActionPressed("crouch");
         SharedData.IsJumpPressed = Input.IsActionJustPressed("jump");
+        SharedData.CamYaw = Camera.Yaw;
     }
 }

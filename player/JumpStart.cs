@@ -4,7 +4,6 @@ using Godot;
 public partial class JumpStart : State
 {
     [Export] public float JumpImpulse = 3f;
-    [Export] public float Deceleration = 2.5f;
 
     float _impulseDelay;
     float _timer;
@@ -28,14 +27,10 @@ public partial class JumpStart : State
             newVelocity.Y = JumpImpulse;
             SharedData.DesiredVelocity = newVelocity;
         }
-        else 
-        { 
-            SharedData.DesiredVelocity = SharedData.Velocity.MoveToward(Vector3.Zero, Deceleration * (float)delta);
-        }
     }
 
-    public override State CheckTransition()
-        => _fired && (SharedData.DesiredVelocity.Y <= 0f) ? CurrentHSM.Get<Fall>() : null;
+    // public override State CheckTransition()
+    //     => _fired && (SharedData.DesiredVelocity.Y <= 0f) ? CurrentHSM.Get<Fall>() : null;
     
     public override void Animate()
         => Character.Tree.Set($"parameters/Airborne/Transition/transition_request", "jump");

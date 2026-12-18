@@ -2,10 +2,10 @@ using Godot;
 
 public partial class Land : State
 {
-    [Export] public float HardImpactSpeed = 6f;
+    [Export] public float HardImpactSpeed = 7f;
     [Export] public float NormalDuration = 0.8f;
     [Export] public float HardDuration = 1.2f;
-    [Export] public float Damping = 20f;
+    [Export] public float Damping = 2.5f;
 
     bool _hard;
     float _timer;
@@ -26,7 +26,7 @@ public partial class Land : State
     public override void Update(double delta)
     {
         _timer += (float)delta;
-        var damp = Damping * (_hard ? 2f : 1f) * (float)delta;
+        var damp = Damping * (_hard ? 20f : 1f) * (float)delta;
         SharedData.DesiredVelocity = SharedData.HorizontalVelocity.MoveToward(Vector3.Zero, damp);
     }
 

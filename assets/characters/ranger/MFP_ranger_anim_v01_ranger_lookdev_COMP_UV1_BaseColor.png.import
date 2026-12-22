@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bltx7wkhtrpt0"
-path.s3tc="res://.godot/imported/MFP_ranger_anim_v01_ranger_lookdev_COMP_UV1_BaseColor.png-e35345482fb8477839acdb5e0d0d3d29.s3tc.ctex"
+uid="uid://cha6st00y21n1"
+path.s3tc="res://.godot/imported/MFP_ranger_anim_v01_ranger_lookdev_COMP_UV1_BaseColor.png-ee95c40b8c630e0331209a92ca69d721.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/characters/MFP_ranger_anim_v01_ranger_lookdev_COMP_UV1_BaseColor.png"
-dest_files=["res://.godot/imported/MFP_ranger_anim_v01_ranger_lookdev_COMP_UV1_BaseColor.png-e35345482fb8477839acdb5e0d0d3d29.s3tc.ctex"]
+source_file="res://assets/characters/ranger/MFP_ranger_anim_v01_ranger_lookdev_COMP_UV1_BaseColor.png"
+dest_files=["res://.godot/imported/MFP_ranger_anim_v01_ranger_lookdev_COMP_UV1_BaseColor.png-ee95c40b8c630e0331209a92ca69d721.s3tc.ctex"]
 
 [params]
 

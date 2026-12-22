@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bca2m136lb2lo"
-path.s3tc="res://.godot/imported/MFP_ranger_anim_v01_ranger_lookdev_COMP_UV1_OcclusionRoughnessMetallic.png-80a0464caa7021300a44c2ba991cdc08.s3tc.ctex"
+uid="uid://nmn6jcbay4kp"
+path.s3tc="res://.godot/imported/MFP_ranger_anim_v01_ranger_lookdev_COMP_UV2_OcclusionRoughnessMetallic.png-ef9b0824ff0caa577cf40c1aa1fa89a9.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "1c8b3bfab830ad45e14f21016e19cec2"
+"md5": "adf263ced6cc0fd24ea06b052c99a8d4"
 }
 
 [deps]
 
-source_file="res://assets/characters/MFP_ranger_anim_v01_ranger_lookdev_COMP_UV1_OcclusionRoughnessMetallic.png"
-dest_files=["res://.godot/imported/MFP_ranger_anim_v01_ranger_lookdev_COMP_UV1_OcclusionRoughnessMetallic.png-80a0464caa7021300a44c2ba991cdc08.s3tc.ctex"]
+source_file="res://assets/characters/ranger/MFP_ranger_anim_v01_ranger_lookdev_COMP_UV2_OcclusionRoughnessMetallic.png"
+dest_files=["res://.godot/imported/MFP_ranger_anim_v01_ranger_lookdev_COMP_UV2_OcclusionRoughnessMetallic.png-ef9b0824ff0caa577cf40c1aa1fa89a9.s3tc.ctex"]
 
 [params]
 

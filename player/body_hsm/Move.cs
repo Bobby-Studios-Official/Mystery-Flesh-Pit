@@ -15,7 +15,8 @@ public partial class Move : State
         var input = SharedData.MoveDirection;
 
         var sprint = SharedData.IsSprintHeld && SharedData.IsSprintAllowed && profile.CanSprint && !SharedData.IsCrouched;
-        var speed = (sprint ? profile.SprintSpeed : profile.WalkSpeed) * SharedData.SpeedMultiplier;
+        var speed = (sprint ? profile.SprintSpeed : profile.WalkSpeed 
+            * (SharedData.IsCrouched ? profile.CrouchMultiplier : 1f)) * SharedData.SpeedMultiplier;
 
         var horizontalVelocity = SharedData.HorizontalVelocity;
         horizontalVelocity = horizontalVelocity.Normalized() * speed;

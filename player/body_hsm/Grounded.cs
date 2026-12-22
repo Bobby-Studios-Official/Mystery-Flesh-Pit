@@ -14,6 +14,8 @@ public partial class Grounded : State
     
     public override State CheckTransition()
     {
+        SharedData.IsCrouched = SharedData.IsCrouchHeld && SharedData.IsGrounded;
+
         if (SharedData.IsJumpPressed && SharedData.IsGrounded)
         {
             SharedData.TakeoffVelocity = _lastGroundVelocity;

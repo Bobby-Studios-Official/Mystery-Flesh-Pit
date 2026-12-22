@@ -49,6 +49,15 @@ public partial class Player : CharacterBody3D
         CurrentHsm.WriteAnimation();
     }
 
+    public override void _Input(InputEvent @event)
+    {
+        foreach (StringName action in InputMap.GetActions())
+        {
+            if (@event.IsActionPressed(action))
+                GD.Print(action);
+        }
+    }
+
     void SampleInput()
     {
         SharedData.MoveDirection = Input.GetVector("move_right", "move_left", "move_backward", "move_forward");

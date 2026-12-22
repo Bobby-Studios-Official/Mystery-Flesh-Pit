@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bjexbhfqv1806"]
 
 [ext_resource type="Texture2D" uid="uid://cbl6wbxsgoigc" path="res://assets/HDRI/b3d_night.exr" id="1_obmsl"]
-[ext_resource type="PackedScene" uid="uid://bviarcat8tbeg" path="res://assets/characters/MFP_ranger_anim_v01.glb" id="2_p7yjm"]
+[ext_resource type="PackedScene" uid="uid://bviarcat8tbeg" path="res://assets/characters/ranger/MFP_ranger_anim_v01.glb" id="2_p7yjm"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_p7yjm"]
 

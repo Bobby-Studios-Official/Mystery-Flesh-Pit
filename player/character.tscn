@@ -1,0 +1,1018 @@
+[gd_scene format=3 uid="uid://c2gkicltj1wht"]
+
+[ext_resource type="PackedScene" uid="uid://bviarcat8tbeg" path="res://assets/characters/ranger/MFP_ranger_anim_v01.glb" id="1_jq1i7"]
+[ext_resource type="Script" uid="uid://dj5tilb8ln3th" path="res://player/Player.cs" id="1_xhlcg"]
+[ext_resource type="Script" uid="uid://vbh01g7joq4w" path="res://player/resources/LocomotionProfile.cs" id="2_sd8wt"]
+[ext_resource type="Script" uid="uid://dfsklrj4b6eay" path="res://player/body_hsm/BodyHsm.cs" id="3_74pxd"]
+[ext_resource type="Curve" uid="uid://duh5n3xd7m16g" path="res://player/resources/crouch_curve.tres" id="3_fmrh3"]
+[ext_resource type="Script" uid="uid://d0ie1lirn8eqw" path="res://player/Shared.cs" id="4_xhlcg"]
+[ext_resource type="Animation" uid="uid://5hxfyhpq0v3y" path="res://assets/characters/ranger/animations/ranger_APose.res" id="5_05exj"]
+[ext_resource type="Script" uid="uid://cy10f755xhtdo" path="res://player/body_hsm/Grounded.cs" id="5_sd8wt"]
+[ext_resource type="Script" uid="uid://0in0joshbp2n" path="res://player/body_hsm/Idle.cs" id="6_edx4p"]
+[ext_resource type="Animation" uid="uid://c8ytoh7wqubbs" path="res://assets/characters/ranger/animations/ranger_CHARAction.res" id="6_mbk8g"]
+[ext_resource type="Animation" uid="uid://d37qxp1imrii7" path="res://assets/characters/ranger/animations/ranger_climb.res" id="7_6up84"]
+[ext_resource type="Script" uid="uid://m0ivvekgpxql" path="res://player/body_hsm/Still.cs" id="8_22b1n"]
+[ext_resource type="Animation" uid="uid://dbf6qkmk4teyk" path="res://assets/characters/ranger/animations/ranger_crouch_bwd.res" id="8_bx5br"]
+[ext_resource type="Script" uid="uid://cd8l87njcmmkr" path="res://player/body_hsm/Move.cs" id="8_ga8vp"]
+[ext_resource type="Animation" uid="uid://hq3hpmcsod81" path="res://assets/characters/ranger/animations/ranger_crouch_bwdLeft.res" id="9_22ejl"]
+[ext_resource type="Script" uid="uid://c6lnulxtb136u" path="res://player/body_hsm/TurnInPlace.cs" id="9_m4kde"]
+[ext_resource type="Animation" uid="uid://d164g2d02kkdk" path="res://assets/characters/ranger/animations/ranger_crouch_bwdRight.res" id="10_6fr87"]
+[ext_resource type="Script" uid="uid://2k3jykhxie6s" path="res://player/CameraRig.cs" id="10_ga8vp"]
+[ext_resource type="Script" uid="uid://c1vkfakxkde5l" path="res://player/body_hsm/Land.cs" id="10_jx7c6"]
+[ext_resource type="Script" uid="uid://bn47f2an2586p" path="res://player/resources/CameraProfile.cs" id="11_4gtrb"]
+[ext_resource type="Script" uid="uid://bwyg55et2f5rw" path="res://player/body_hsm/Airborne.cs" id="11_d1s81"]
+[ext_resource type="Script" uid="uid://cg517mguktdgu" path="res://player/body_hsm/JumpStart.cs" id="11_fmrh3"]
+[ext_resource type="Animation" uid="uid://1wx4bfo22iu8" path="res://assets/characters/ranger/animations/ranger_crouch_fwd.res" id="11_lib6l"]
+[ext_resource type="Script" uid="uid://d3d22cbkp5fw2" path="res://player/body_hsm/Fall.cs" id="12_fmrh3"]
+[ext_resource type="Animation" uid="uid://bj2alu8vlq7ch" path="res://assets/characters/ranger/animations/ranger_crouch_fwdLeft.res" id="12_xvnwi"]
+[ext_resource type="Animation" uid="uid://ddt1aj26ppy8g" path="res://assets/characters/ranger/animations/ranger_crouch_fwdRight.res" id="13_er6o6"]
+[ext_resource type="Animation" uid="uid://cj2dhru534hcd" path="res://assets/characters/ranger/animations/ranger_crouch_idle.res" id="14_8keo4"]
+[ext_resource type="Animation" uid="uid://df1brjw1i72vy" path="res://assets/characters/ranger/animations/ranger_crouch_left.res" id="15_tfrh1"]
+[ext_resource type="Animation" uid="uid://bmlv80qtujuet" path="res://assets/characters/ranger/animations/ranger_crouch_right.res" id="16_5pcu1"]
+[ext_resource type="Animation" uid="uid://cp3whxfhnyjfw" path="res://assets/characters/ranger/animations/ranger_idle.res" id="17_b3bag"]
+[ext_resource type="Animation" uid="uid://c1f83kvum3brb" path="res://assets/characters/ranger/animations/ranger_jump.res" id="18_gauoi"]
+[ext_resource type="Animation" uid="uid://drc0lh0g4bake" path="res://assets/characters/ranger/animations/ranger_jump_falling.res" id="19_dbwk8"]
+[ext_resource type="Animation" uid="uid://budjdfxa11rao" path="res://assets/characters/ranger/animations/ranger_jump_idle.res" id="20_d7em2"]
+[ext_resource type="Animation" uid="uid://ccff1slvgqim7" path="res://assets/characters/ranger/animations/ranger_jump_idle_end.res" id="21_536d2"]
+[ext_resource type="Animation" uid="uid://bw7panulccroi" path="res://assets/characters/ranger/animations/ranger_jump_idle_end_hard.res" id="22_8fdac"]
+[ext_resource type="Animation" uid="uid://d1ebyp36feccc" path="res://assets/characters/ranger/animations/ranger_jump_idle_full.res" id="23_g5u7i"]
+[ext_resource type="Animation" uid="uid://cdhvqhiyhch4b" path="res://assets/characters/ranger/animations/ranger_jump_idle_start.res" id="24_e013l"]
+[ext_resource type="Animation" uid="uid://c0xxnat8c6sk1" path="res://assets/characters/ranger/animations/ranger_jump_land_hard.res" id="25_tdxpr"]
+[ext_resource type="Animation" uid="uid://dnkvyxfdn0fjb" path="res://assets/characters/ranger/animations/ranger_jump_land_normal.res" id="26_fq7qi"]
+[ext_resource type="Animation" uid="uid://b15e31gsrutte" path="res://assets/characters/ranger/animations/ranger_jump_run_bwdLeft_end.res" id="27_4yg3l"]
+[ext_resource type="Animation" uid="uid://dnkcvuu1mk481" path="res://assets/characters/ranger/animations/ranger_jump_run_bwdLeft_full.res" id="28_0fq17"]
+[ext_resource type="Animation" uid="uid://dgayyspjpvhvc" path="res://assets/characters/ranger/animations/ranger_jump_run_bwdLeft_loop.res" id="29_061cq"]
+[ext_resource type="Animation" uid="uid://cqjyo6asb6tq7" path="res://assets/characters/ranger/animations/ranger_jump_run_bwdLeft_start.res" id="30_tpeoq"]
+[ext_resource type="Animation" uid="uid://2h6kgjmycfvt" path="res://assets/characters/ranger/animations/ranger_jump_run_bwdRight_end.res" id="31_vbluq"]
+[ext_resource type="Animation" uid="uid://bq67lxvgmnxhc" path="res://assets/characters/ranger/animations/ranger_jump_run_bwdRight_full.res" id="32_lpk5n"]
+[ext_resource type="Animation" uid="uid://crwip7o6wa8v5" path="res://assets/characters/ranger/animations/ranger_jump_run_bwdRight_loop.res" id="33_qj276"]
+[ext_resource type="Animation" uid="uid://fvewy4pdytcv" path="res://assets/characters/ranger/animations/ranger_jump_run_bwdRight_start.res" id="34_bwk0i"]
+[ext_resource type="Animation" uid="uid://b2g0v73pcplv5" path="res://assets/characters/ranger/animations/ranger_jump_run_bwd_end.res" id="35_dffjd"]
+[ext_resource type="Animation" uid="uid://bno0apnevhxp1" path="res://assets/characters/ranger/animations/ranger_jump_run_bwd_full.res" id="36_tftv0"]
+[ext_resource type="Animation" uid="uid://dwkxd3tby74lo" path="res://assets/characters/ranger/animations/ranger_jump_run_bwd_loop.res" id="37_uxknx"]
+[ext_resource type="Animation" uid="uid://bxac05yq83413" path="res://assets/characters/ranger/animations/ranger_jump_run_bwd_start.res" id="38_0fmao"]
+[ext_resource type="Animation" uid="uid://dvblm061q7gpy" path="res://assets/characters/ranger/animations/ranger_jump_run_end.res" id="39_xkkxq"]
+[ext_resource type="Animation" uid="uid://c250mvow0ogr" path="res://assets/characters/ranger/animations/ranger_jump_run_fwdLeft_end.res" id="40_4h10c"]
+[ext_resource type="Animation" uid="uid://bamu5g7bnjy5i" path="res://assets/characters/ranger/animations/ranger_jump_run_fwdLeft_full.res" id="41_6x1wm"]
+[ext_resource type="Animation" uid="uid://b6ael34g2xnkg" path="res://assets/characters/ranger/animations/ranger_jump_run_fwdLeft_loop.res" id="42_3cnue"]
+[ext_resource type="Animation" uid="uid://b3fryykwvi1bj" path="res://assets/characters/ranger/animations/ranger_jump_run_fwdLeft_start.res" id="43_iuv8p"]
+[ext_resource type="Animation" uid="uid://dupiq3frglcgk" path="res://assets/characters/ranger/animations/ranger_jump_run_fwdRight_end.res" id="44_4syg6"]
+[ext_resource type="Animation" uid="uid://s10r1ixl7xrl" path="res://assets/characters/ranger/animations/ranger_jump_run_fwdRight_full.res" id="45_4yret"]
+[ext_resource type="Animation" uid="uid://yr83u6l87vsp" path="res://assets/characters/ranger/animations/ranger_jump_run_fwdRight_loop.res" id="46_rrux8"]
+[ext_resource type="Animation" uid="uid://cjq1o6r7vv7vh" path="res://assets/characters/ranger/animations/ranger_jump_run_fwdRight_start.res" id="47_vaqdd"]
+[ext_resource type="Animation" uid="uid://pwylk53bh7e1" path="res://assets/characters/ranger/animations/ranger_jump_run_fwd_end.res" id="48_gej15"]
+[ext_resource type="Animation" uid="uid://bhyldb8qcjrna" path="res://assets/characters/ranger/animations/ranger_jump_run_fwd_full.res" id="49_lwstr"]
+[ext_resource type="Animation" uid="uid://dsbxr1xlxkgyq" path="res://assets/characters/ranger/animations/ranger_jump_run_fwd_loop.res" id="50_hdorp"]
+[ext_resource type="Animation" uid="uid://b6sm3ptgq2uqx" path="res://assets/characters/ranger/animations/ranger_jump_run_fwd_start.res" id="51_s6ai2"]
+[ext_resource type="Animation" uid="uid://duo2opvda7pw5" path="res://assets/characters/ranger/animations/ranger_jump_run_left_end.res" id="52_pg42h"]
+[ext_resource type="Animation" uid="uid://c5di6fp4cw8ln" path="res://assets/characters/ranger/animations/ranger_jump_run_left_full.res" id="53_d2j0j"]
+[ext_resource type="Animation" uid="uid://b2ihnnjk368uh" path="res://assets/characters/ranger/animations/ranger_jump_run_left_loop.res" id="54_li7y7"]
+[ext_resource type="Animation" uid="uid://c5r3mr2cm3hem" path="res://assets/characters/ranger/animations/ranger_jump_run_left_start.res" id="55_rbrb6"]
+[ext_resource type="Animation" uid="uid://byg4ml0wv7spr" path="res://assets/characters/ranger/animations/ranger_jump_run_loop.res" id="56_yw6j1"]
+[ext_resource type="Animation" uid="uid://bh6t7yrhcn4aq" path="res://assets/characters/ranger/animations/ranger_jump_run_right_end.res" id="57_ohbjx"]
+[ext_resource type="Animation" uid="uid://dh7mvickqdc4n" path="res://assets/characters/ranger/animations/ranger_jump_run_right_full.res" id="58_lxvpk"]
+[ext_resource type="Animation" uid="uid://dnmu7umml505m" path="res://assets/characters/ranger/animations/ranger_jump_run_right_loop.res" id="59_67qow"]
+[ext_resource type="Animation" uid="uid://diq7d8am1y0hb" path="res://assets/characters/ranger/animations/ranger_jump_run_right_start.res" id="60_oxstr"]
+[ext_resource type="Animation" uid="uid://iylx75mhf5a7" path="res://assets/characters/ranger/animations/ranger_jump_run_start.res" id="61_h2e6f"]
+[ext_resource type="Animation" uid="uid://b7412eude2ty2" path="res://assets/characters/ranger/animations/ranger_jump_run_startFall.res" id="62_gowq8"]
+[ext_resource type="Animation" uid="uid://dkwmyg8u5voyg" path="res://assets/characters/ranger/animations/ranger_jump_start_loop.res" id="63_amyj3"]
+[ext_resource type="Animation" uid="uid://c5edlt6bhjbgm" path="res://assets/characters/ranger/animations/ranger_jump_walk_bwdLeft_end.res" id="64_aqrlb"]
+[ext_resource type="Animation" uid="uid://ba04gjncsrtdk" path="res://assets/characters/ranger/animations/ranger_jump_walk_bwdLeft_full.res" id="65_a3625"]
+[ext_resource type="Animation" uid="uid://dacb0ig04oik8" path="res://assets/characters/ranger/animations/ranger_jump_walk_bwdLeft_loop.res" id="66_nv3de"]
+[ext_resource type="Animation" uid="uid://fk7qd7vsamcf" path="res://assets/characters/ranger/animations/ranger_jump_walk_bwdLeft_start.res" id="67_bo6sq"]
+[ext_resource type="Animation" uid="uid://feugh3nu3e4w" path="res://assets/characters/ranger/animations/ranger_jump_walk_bwdRight_end.res" id="68_jit7t"]
+[ext_resource type="Animation" uid="uid://c4t1fk6vcos72" path="res://assets/characters/ranger/animations/ranger_jump_walk_bwdRight_full.res" id="69_vx61m"]
+[ext_resource type="Animation" uid="uid://0hpd62vg14kk" path="res://assets/characters/ranger/animations/ranger_jump_walk_bwdRight_loop.res" id="70_t7dnj"]
+[ext_resource type="Animation" uid="uid://c4vcrv3yhskkg" path="res://assets/characters/ranger/animations/ranger_jump_walk_bwdRight_start.res" id="71_y380l"]
+[ext_resource type="Animation" uid="uid://bribulklhs5fx" path="res://assets/characters/ranger/animations/ranger_jump_walk_bwd_end.res" id="72_etj33"]
+[ext_resource type="Animation" uid="uid://cdpny6i035qi6" path="res://assets/characters/ranger/animations/ranger_jump_walk_bwd_full.res" id="73_ogycw"]
+[ext_resource type="Animation" uid="uid://chjmlqtpld507" path="res://assets/characters/ranger/animations/ranger_jump_walk_bwd_loop.res" id="74_evwri"]
+[ext_resource type="Animation" uid="uid://iw0xf02inq2t" path="res://assets/characters/ranger/animations/ranger_jump_walk_bwd_start.res" id="75_5qhay"]
+[ext_resource type="Animation" uid="uid://bmw2do6xwe14p" path="res://assets/characters/ranger/animations/ranger_jump_walk_fwdLeft_end.res" id="76_4k7xu"]
+[ext_resource type="Animation" uid="uid://dtyuqlk5pkdy1" path="res://assets/characters/ranger/animations/ranger_jump_walk_fwdLeft_full.res" id="77_fs78x"]
+[ext_resource type="Animation" uid="uid://cgsgqn2ejh4do" path="res://assets/characters/ranger/animations/ranger_jump_walk_fwdLeft_loop.res" id="78_hol3a"]
+[ext_resource type="Animation" uid="uid://cqmsx5t2sm7d8" path="res://assets/characters/ranger/animations/ranger_jump_walk_fwdLeft_start.res" id="79_q4v4v"]
+[ext_resource type="Animation" uid="uid://bibk2thguokt3" path="res://assets/characters/ranger/animations/ranger_jump_walk_fwdRight_end.res" id="80_1oh3l"]
+[ext_resource type="Animation" uid="uid://bd445d63jmyn4" path="res://assets/characters/ranger/animations/ranger_jump_walk_fwdRight_full.res" id="81_s025n"]
+[ext_resource type="Animation" uid="uid://ilfjmavn76ym" path="res://assets/characters/ranger/animations/ranger_jump_walk_fwdRight_loop.res" id="82_blfed"]
+[ext_resource type="Animation" uid="uid://ceqwyc7bc4wuo" path="res://assets/characters/ranger/animations/ranger_jump_walk_fwdRight_start.res" id="83_yb86v"]
+[ext_resource type="Animation" uid="uid://ccuuepo8ttq1e" path="res://assets/characters/ranger/animations/ranger_jump_walk_fwd_end.res" id="84_j24tj"]
+[ext_resource type="Animation" uid="uid://cclcsvvt6w2up" path="res://assets/characters/ranger/animations/ranger_jump_walk_fwd_full.res" id="85_yrpxq"]
+[ext_resource type="Animation" uid="uid://b67fgqm1dufsf" path="res://assets/characters/ranger/animations/ranger_jump_walk_fwd_loop.res" id="86_c6goy"]
+[ext_resource type="Animation" uid="uid://xgpxptvwtptd" path="res://assets/characters/ranger/animations/ranger_jump_walk_fwd_start.res" id="87_laixe"]
+[ext_resource type="Animation" uid="uid://d08wuapkrwwqo" path="res://assets/characters/ranger/animations/ranger_jump_walk_left_end.res" id="88_1a4xa"]
+[ext_resource type="Animation" uid="uid://cy242egvysw6u" path="res://assets/characters/ranger/animations/ranger_jump_walk_left_full.res" id="89_yhttr"]
+[ext_resource type="Animation" uid="uid://b62m5lelf0w5a" path="res://assets/characters/ranger/animations/ranger_jump_walk_left_loop.res" id="90_yfic5"]
+[ext_resource type="Animation" uid="uid://ct58ib1lyqc5c" path="res://assets/characters/ranger/animations/ranger_jump_walk_left_start.res" id="91_prvi1"]
+[ext_resource type="Animation" uid="uid://bwsb8t7880a6i" path="res://assets/characters/ranger/animations/ranger_jump_walk_right_end.res" id="92_fkayj"]
+[ext_resource type="Animation" uid="uid://b8ksca75p4q3w" path="res://assets/characters/ranger/animations/ranger_jump_walk_right_full.res" id="93_d82x0"]
+[ext_resource type="Animation" uid="uid://dlgnnebc8qumf" path="res://assets/characters/ranger/animations/ranger_jump_walk_right_loop.res" id="94_8s3b1"]
+[ext_resource type="Animation" uid="uid://bks2m4eghyve4" path="res://assets/characters/ranger/animations/ranger_jump_walk_right_start.res" id="95_n10wq"]
+[ext_resource type="Animation" uid="uid://cnpo7mgrt30e8" path="res://assets/characters/ranger/animations/ranger_mantle_1m.res" id="96_6jhc0"]
+[ext_resource type="Animation" uid="uid://c7fkm14m3uxak" path="res://assets/characters/ranger/animations/ranger_run_bwd.res" id="97_hjtcm"]
+[ext_resource type="Animation" uid="uid://ciw0lh2vwmvvi" path="res://assets/characters/ranger/animations/ranger_run_bwdLeft.res" id="98_ffred"]
+[ext_resource type="Animation" uid="uid://b6y8irh80cnug" path="res://assets/characters/ranger/animations/ranger_run_bwdRight.res" id="99_wyqdj"]
+[ext_resource type="Animation" uid="uid://b530ybolqhxs3" path="res://assets/characters/ranger/animations/ranger_run_fwd.res" id="100_wurrb"]
+[ext_resource type="Animation" uid="uid://cnft48qpsvnuf" path="res://assets/characters/ranger/animations/ranger_run_fwdLeft.res" id="101_2xwc6"]
+[ext_resource type="Animation" uid="uid://07oyvw4ycbgq" path="res://assets/characters/ranger/animations/ranger_run_fwdRight.res" id="102_q6mvt"]
+[ext_resource type="Animation" uid="uid://dyag62xy75msh" path="res://assets/characters/ranger/animations/ranger_run_left.res" id="103_j1o25"]
+[ext_resource type="Animation" uid="uid://bnbawhtkqtvue" path="res://assets/characters/ranger/animations/ranger_run_right.res" id="104_5kkpe"]
+[ext_resource type="Animation" uid="uid://ds1cs4uq0p7c7" path="res://assets/characters/ranger/animations/ranger_startCrouch.res" id="105_r3y42"]
+[ext_resource type="Animation" uid="uid://kfc7rerkbs7e" path="res://assets/characters/ranger/animations/ranger_startStand.res" id="106_leukv"]
+[ext_resource type="Animation" uid="uid://bmony7tyb4dbg" path="res://assets/characters/ranger/animations/ranger_turn_left.res" id="107_pdb0h"]
+[ext_resource type="Animation" uid="uid://bwpqc2w5xs0r2" path="res://assets/characters/ranger/animations/ranger_turn_right.res" id="108_0tdxm"]
+[ext_resource type="Animation" uid="uid://m0y4epab7ggd" path="res://assets/characters/ranger/animations/ranger_walk_bwd.res" id="109_3xre0"]
+[ext_resource type="Animation" uid="uid://bftq0sh3lufyv" path="res://assets/characters/ranger/animations/ranger_walk_bwdLeft.res" id="110_6qvgg"]
+[ext_resource type="Animation" uid="uid://c32mebf2frv3g" path="res://assets/characters/ranger/animations/ranger_walk_bwdRight.res" id="111_qdcfs"]
+[ext_resource type="Animation" uid="uid://d0rxhxw63wmxo" path="res://assets/characters/ranger/animations/ranger_walk_fwd.res" id="112_vurlg"]
+[ext_resource type="Animation" uid="uid://dblmm1dm26lt6" path="res://assets/characters/ranger/animations/ranger_walk_fwdLeft.res" id="113_efeyr"]
+[ext_resource type="Animation" uid="uid://d1rs11t8a5yw5" path="res://assets/characters/ranger/animations/ranger_walk_fwdRight.res" id="114_kuj02"]
+[ext_resource type="Animation" uid="uid://b2ytggxeq4ikg" path="res://assets/characters/ranger/animations/ranger_walk_left.res" id="115_mq5ct"]
+[ext_resource type="Animation" uid="uid://c2oh7gxdg5nmq" path="res://assets/characters/ranger/animations/ranger_walk_right.res" id="116_bwges"]
+
+[sub_resource type="Resource" id="Resource_126ht"]
+script = ExtResource("2_sd8wt")
+metadata/_custom_type_script = "uid://vbh01g7joq4w"
+
+[sub_resource type="Resource" id="Resource_d2rsb"]
+script = ExtResource("2_sd8wt")
+metadata/_custom_type_script = "uid://vbh01g7joq4w"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lpk5n"]
+animation = &"ranger/ranger_jump_idle_end_hard"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_05exj"]
+xfade_time = 0.3
+input_0/name = "jump_start"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "jump_end"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "fall"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "jump_end_hard"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vbluq"]
+animation = &"ranger/ranger_jump_falling"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_05exj"]
+animation = &"ranger/ranger_jump_idle_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g5u7i"]
+animation = &"ranger/ranger_jump_walk_fwd_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qj276"]
+animation = &"ranger/ranger_jump_run_left_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bwk0i"]
+animation = &"ranger/ranger_jump_run_right_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dffjd"]
+animation = &"ranger/ranger_jump_run_bwd_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tftv0"]
+animation = &"ranger/ranger_jump_run_fwdLeft_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uxknx"]
+animation = &"ranger/ranger_jump_run_fwdRight_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0fmao"]
+animation = &"ranger/ranger_jump_run_bwdLeft_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xkkxq"]
+animation = &"ranger/ranger_jump_run_bwdRight_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e013l"]
+animation = &"ranger/ranger_jump_walk_left_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tdxpr"]
+animation = &"ranger/ranger_jump_walk_right_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fq7qi"]
+animation = &"ranger/ranger_jump_walk_bwd_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4yg3l"]
+animation = &"ranger/ranger_jump_walk_fwdLeft_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0fq17"]
+animation = &"ranger/ranger_jump_walk_fwdRight_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_061cq"]
+animation = &"ranger/ranger_jump_walk_bwdLeft_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tpeoq"]
+animation = &"ranger/ranger_jump_walk_bwdRight_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4h10c"]
+animation = &"ranger/ranger_jump_run_fwd_end"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_vbluq"]
+min_space = Vector2(-2, -2)
+max_space = Vector2(2, 2)
+blend_point_0/node = SubResource("AnimationNodeAnimation_05exj")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_0/name = &"ranger_ranger_jump_idle_end"
+blend_point_1/node = SubResource("AnimationNodeAnimation_g5u7i")
+blend_point_1/pos = Vector2(0, 1)
+blend_point_1/name = &"ranger_ranger_jump_walk_fwd_end"
+blend_point_2/node = SubResource("AnimationNodeAnimation_e013l")
+blend_point_2/pos = Vector2(-1, 0)
+blend_point_2/name = &"ranger_ranger_jump_walk_left_end"
+blend_point_3/node = SubResource("AnimationNodeAnimation_tdxpr")
+blend_point_3/pos = Vector2(1, 0)
+blend_point_3/name = &"ranger_ranger_jump_walk_right_end"
+blend_point_4/node = SubResource("AnimationNodeAnimation_fq7qi")
+blend_point_4/pos = Vector2(0, -1)
+blend_point_4/name = &"ranger_ranger_jump_walk_bwd_end"
+blend_point_5/node = SubResource("AnimationNodeAnimation_4yg3l")
+blend_point_5/pos = Vector2(-0.5, 0.5)
+blend_point_5/name = &"ranger_ranger_jump_walk_fwdLeft_end"
+blend_point_6/node = SubResource("AnimationNodeAnimation_0fq17")
+blend_point_6/pos = Vector2(0.5, 0.5)
+blend_point_6/name = &"ranger_ranger_jump_walk_fwdRight_end"
+blend_point_7/node = SubResource("AnimationNodeAnimation_061cq")
+blend_point_7/pos = Vector2(-0.5, -0.5)
+blend_point_7/name = &"ranger_ranger_jump_walk_bwdLeft_end"
+blend_point_8/node = SubResource("AnimationNodeAnimation_tpeoq")
+blend_point_8/pos = Vector2(0.5, -0.5)
+blend_point_8/name = &"ranger_ranger_jump_walk_bwdRight_end"
+blend_point_9/node = SubResource("AnimationNodeAnimation_4h10c")
+blend_point_9/pos = Vector2(0, 2)
+blend_point_9/name = &"ranger_ranger_jump_run_fwd_end"
+blend_point_10/node = SubResource("AnimationNodeAnimation_qj276")
+blend_point_10/pos = Vector2(-2, 0)
+blend_point_10/name = &"ranger_ranger_jump_run_left_end"
+blend_point_11/node = SubResource("AnimationNodeAnimation_bwk0i")
+blend_point_11/pos = Vector2(2, 0)
+blend_point_11/name = &"ranger_ranger_jump_run_right_end"
+blend_point_12/node = SubResource("AnimationNodeAnimation_dffjd")
+blend_point_12/pos = Vector2(0, -2)
+blend_point_12/name = &"ranger_ranger_jump_run_bwd_end"
+blend_point_13/node = SubResource("AnimationNodeAnimation_tftv0")
+blend_point_13/pos = Vector2(-1, 1)
+blend_point_13/name = &"ranger_ranger_jump_run_fwdLeft_end"
+blend_point_14/node = SubResource("AnimationNodeAnimation_uxknx")
+blend_point_14/pos = Vector2(1, 1)
+blend_point_14/name = &"ranger_ranger_jump_run_fwdRight_end"
+blend_point_15/node = SubResource("AnimationNodeAnimation_0fmao")
+blend_point_15/pos = Vector2(-1, -1)
+blend_point_15/name = &"ranger_ranger_jump_run_bwdLeft_end"
+blend_point_16/node = SubResource("AnimationNodeAnimation_xkkxq")
+blend_point_16/pos = Vector2(1, -1)
+blend_point_16/name = &"ranger_ranger_jump_run_bwdRight_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mbk8g"]
+animation = &"ranger/ranger_jump_idle_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6up84"]
+animation = &"ranger/ranger_jump_walk_fwd_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bx5br"]
+animation = &"ranger/ranger_jump_run_left_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_22ejl"]
+animation = &"ranger/ranger_jump_run_right_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6fr87"]
+animation = &"ranger/ranger_jump_run_bwd_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lib6l"]
+animation = &"ranger/ranger_jump_run_fwdLeft_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xvnwi"]
+animation = &"ranger/ranger_jump_run_fwdRight_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_er6o6"]
+animation = &"ranger/ranger_jump_run_bwdLeft_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8keo4"]
+animation = &"ranger/ranger_jump_run_bwdRight_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tfrh1"]
+animation = &"ranger/ranger_jump_walk_left_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5pcu1"]
+animation = &"ranger/ranger_jump_walk_right_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b3bag"]
+animation = &"ranger/ranger_jump_walk_bwd_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gauoi"]
+animation = &"ranger/ranger_jump_walk_fwdLeft_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dbwk8"]
+animation = &"ranger/ranger_jump_walk_fwdRight_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d7em2"]
+animation = &"ranger/ranger_jump_walk_bwdLeft_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_536d2"]
+animation = &"ranger/ranger_jump_walk_bwdRight_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8fdac"]
+animation = &"ranger/ranger_jump_run_fwd_start"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_g5u7i"]
+min_space = Vector2(-2, -2)
+max_space = Vector2(2, 2)
+blend_point_0/node = SubResource("AnimationNodeAnimation_mbk8g")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_0/name = &"ranger_ranger_jump_idle_start"
+blend_point_1/node = SubResource("AnimationNodeAnimation_6up84")
+blend_point_1/pos = Vector2(0, 1)
+blend_point_1/name = &"ranger_ranger_jump_walk_fwd_start"
+blend_point_2/node = SubResource("AnimationNodeAnimation_tfrh1")
+blend_point_2/pos = Vector2(-1, 0)
+blend_point_2/name = &"ranger_ranger_jump_walk_left_start"
+blend_point_3/node = SubResource("AnimationNodeAnimation_5pcu1")
+blend_point_3/pos = Vector2(1, 0)
+blend_point_3/name = &"ranger_ranger_jump_walk_right_start"
+blend_point_4/node = SubResource("AnimationNodeAnimation_b3bag")
+blend_point_4/pos = Vector2(0, -1)
+blend_point_4/name = &"ranger_ranger_jump_walk_bwd_start"
+blend_point_5/node = SubResource("AnimationNodeAnimation_gauoi")
+blend_point_5/pos = Vector2(-0.5, 0.5)
+blend_point_5/name = &"ranger_ranger_jump_walk_fwdLeft_start"
+blend_point_6/node = SubResource("AnimationNodeAnimation_dbwk8")
+blend_point_6/pos = Vector2(0.5, 0.5)
+blend_point_6/name = &"ranger_ranger_jump_walk_fwdRight_start"
+blend_point_7/node = SubResource("AnimationNodeAnimation_d7em2")
+blend_point_7/pos = Vector2(-0.5, -0.5)
+blend_point_7/name = &"ranger_ranger_jump_walk_bwdLeft_start"
+blend_point_8/node = SubResource("AnimationNodeAnimation_536d2")
+blend_point_8/pos = Vector2(0.5, -0.5)
+blend_point_8/name = &"ranger_ranger_jump_walk_bwdRight_start"
+blend_point_9/node = SubResource("AnimationNodeAnimation_8fdac")
+blend_point_9/pos = Vector2(0, 2)
+blend_point_9/name = &"ranger_ranger_run_fwd"
+blend_point_10/node = SubResource("AnimationNodeAnimation_bx5br")
+blend_point_10/pos = Vector2(-2, 0)
+blend_point_10/name = &"ranger_ranger_jump_run_left_start"
+blend_point_11/node = SubResource("AnimationNodeAnimation_22ejl")
+blend_point_11/pos = Vector2(2, 0)
+blend_point_11/name = &"ranger_ranger_jump_run_right_start"
+blend_point_12/node = SubResource("AnimationNodeAnimation_6fr87")
+blend_point_12/pos = Vector2(0, -2)
+blend_point_12/name = &"ranger_ranger_jump_run_bwd_start"
+blend_point_13/node = SubResource("AnimationNodeAnimation_lib6l")
+blend_point_13/pos = Vector2(-1, 1)
+blend_point_13/name = &"ranger_ranger_jump_run_fwdLeft_start"
+blend_point_14/node = SubResource("AnimationNodeAnimation_xvnwi")
+blend_point_14/pos = Vector2(1, 1)
+blend_point_14/name = &"ranger_ranger_jump_run_fwdRight_start"
+blend_point_15/node = SubResource("AnimationNodeAnimation_er6o6")
+blend_point_15/pos = Vector2(-1, -1)
+blend_point_15/name = &"ranger_ranger_jump_run_bwdLeft_start"
+blend_point_16/node = SubResource("AnimationNodeAnimation_8keo4")
+blend_point_16/pos = Vector2(1, -1)
+blend_point_16/name = &"ranger_ranger_jump_run_bwdRight_start"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_e013l"]
+graph_offset = Vector2(-565, 91.91666)
+nodes/jump_start/node = SubResource("AnimationNodeBlendSpace2D_g5u7i")
+nodes/jump_start/position = Vector2(-200, 20)
+nodes/Transition/node = SubResource("AnimationNodeTransition_05exj")
+nodes/Transition/position = Vector2(120, 120)
+nodes/jump_end/node = SubResource("AnimationNodeBlendSpace2D_vbluq")
+nodes/jump_end/position = Vector2(-200, 260)
+nodes/fall/node = SubResource("AnimationNodeAnimation_vbluq")
+nodes/fall/position = Vector2(-240, 500)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_lpk5n")
+nodes/Animation/position = Vector2(-260, 700)
+node_connections = [&"output", 0, &"Transition", &"Transition", 0, &"jump_start", &"Transition", 1, &"jump_end", &"Transition", 2, &"fall", &"Transition", 3, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e60rd"]
+animation = &"Ranger_crouch_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vrt3y"]
+animation = &"ranger_crouch_fwd"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7tjm6"]
+animation = &"ranger_crouch_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xe47v"]
+animation = &"ranger_crouch_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rmphw"]
+animation = &"ranger_crouch_bwd"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wuesq"]
+animation = &"ranger_crouch_fwdLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f8chh"]
+animation = &"ranger_crouch_fwdRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h61of"]
+animation = &"ranger_crouch_bwdLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_11f36"]
+animation = &"ranger_crouch_bwdRight"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_1t06j"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_e60rd")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_0/name = &"Ranger_crouch_idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_vrt3y")
+blend_point_1/pos = Vector2(0, 1)
+blend_point_1/name = &"ranger_crouch_fwd"
+blend_point_2/node = SubResource("AnimationNodeAnimation_7tjm6")
+blend_point_2/pos = Vector2(-1, 0)
+blend_point_2/name = &"ranger_crouch_left"
+blend_point_3/node = SubResource("AnimationNodeAnimation_xe47v")
+blend_point_3/pos = Vector2(1, 0)
+blend_point_3/name = &"ranger_crouch_right"
+blend_point_4/node = SubResource("AnimationNodeAnimation_rmphw")
+blend_point_4/pos = Vector2(0, -1)
+blend_point_4/name = &"ranger_crouch_bwd"
+blend_point_5/node = SubResource("AnimationNodeAnimation_wuesq")
+blend_point_5/pos = Vector2(-0.5, 0.5)
+blend_point_5/name = &"ranger_crouch_fwdLeft"
+blend_point_6/node = SubResource("AnimationNodeAnimation_f8chh")
+blend_point_6/pos = Vector2(0.5, 0.5)
+blend_point_6/name = &"ranger_crouch_fwdRight"
+blend_point_7/node = SubResource("AnimationNodeAnimation_h61of")
+blend_point_7/pos = Vector2(-0.5, -0.5)
+blend_point_7/name = &"ranger_crouch_bwdLeft"
+blend_point_8/node = SubResource("AnimationNodeAnimation_11f36")
+blend_point_8/pos = Vector2(0.5, -0.5)
+blend_point_8/name = &"ranger_crouch_bwdRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_igfa6"]
+animation = &"Ranger_crouch_idle"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_r7exf"]
+xfade_time = 0.3
+input_0/name = "turn_left"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "turn_right"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "idle"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vubr2"]
+graph_offset = Vector2(-625, 52)
+nodes/Transition/node = SubResource("AnimationNodeTransition_r7exf")
+nodes/Transition/position = Vector2(20, 80)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_igfa6")
+nodes/Idle/position = Vector2(-280, 280)
+node_connections = [&"output", 0, &"Transition", &"Transition", 2, &"Idle"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d1s81"]
+animation = &"ranger/ranger_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1t06j"]
+animation = &"ranger/ranger_walk_fwd"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m4kde"]
+animation = &"ranger/ranger_run_fwdRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4gtrb"]
+animation = &"ranger/ranger_run_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jx7c6"]
+animation = &"ranger/ranger_run_bwdRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jq1i7"]
+animation = &"ranger/ranger_run_bwd"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pnj0y"]
+animation = &"ranger/ranger_run_bwdLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ga8vp"]
+animation = &"ranger/ranger_run_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_22b1n"]
+animation = &"ranger/ranger_run_fwdLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_edx4p"]
+animation = &"ranger/ranger_walk_fwdRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xhlcg"]
+animation = &"ranger/ranger_walk_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_afh3s"]
+animation = &"ranger/ranger_walk_bwdRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xx22o"]
+animation = &"ranger/ranger_walk_bwd"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jmpku"]
+animation = &"ranger/ranger_walk_bwdLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_74pxd"]
+animation = &"ranger/ranger_walk_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sd8wt"]
+animation = &"ranger/ranger_walk_fwdLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fmrh3"]
+animation = &"ranger/ranger_run_fwd"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ga8vp"]
+min_space = Vector2(-2, -2)
+max_space = Vector2(2, 2)
+sync_mode = 2
+blend_point_0/node = SubResource("AnimationNodeAnimation_d1s81")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_0/name = &"ranger_idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_1t06j")
+blend_point_1/pos = Vector2(0, 1)
+blend_point_1/name = &"ranger_walk_fwd"
+blend_point_2/node = SubResource("AnimationNodeAnimation_edx4p")
+blend_point_2/pos = Vector2(0.5, 0.5)
+blend_point_2/name = &"ranger_walk_fwdRight"
+blend_point_3/node = SubResource("AnimationNodeAnimation_xhlcg")
+blend_point_3/pos = Vector2(1, 0)
+blend_point_3/name = &"ranger_walk_right"
+blend_point_4/node = SubResource("AnimationNodeAnimation_afh3s")
+blend_point_4/pos = Vector2(0.5, -0.5)
+blend_point_4/name = &"ranger_walk_bwdRight"
+blend_point_5/node = SubResource("AnimationNodeAnimation_xx22o")
+blend_point_5/pos = Vector2(0, -1)
+blend_point_5/name = &"ranger_walk_bwd"
+blend_point_6/node = SubResource("AnimationNodeAnimation_jmpku")
+blend_point_6/pos = Vector2(-0.5, -0.5)
+blend_point_6/name = &"ranger_walk_bwdLeft"
+blend_point_7/node = SubResource("AnimationNodeAnimation_74pxd")
+blend_point_7/pos = Vector2(-1, 0)
+blend_point_7/name = &"ranger_walk_left"
+blend_point_8/node = SubResource("AnimationNodeAnimation_sd8wt")
+blend_point_8/pos = Vector2(-0.5, 0.5)
+blend_point_8/name = &"ranger_walk_fwdLeft"
+blend_point_9/node = SubResource("AnimationNodeAnimation_fmrh3")
+blend_point_9/pos = Vector2(0, 2)
+blend_point_9/name = &"ranger_run_fwd"
+blend_point_10/node = SubResource("AnimationNodeAnimation_m4kde")
+blend_point_10/pos = Vector2(1, 1)
+blend_point_10/name = &"ranger_run_fwdRight"
+blend_point_11/node = SubResource("AnimationNodeAnimation_4gtrb")
+blend_point_11/pos = Vector2(2, 0)
+blend_point_11/name = &"ranger_run_right"
+blend_point_12/node = SubResource("AnimationNodeAnimation_jx7c6")
+blend_point_12/pos = Vector2(1, -1)
+blend_point_12/name = &"ranger_run_bwdRight"
+blend_point_13/node = SubResource("AnimationNodeAnimation_jq1i7")
+blend_point_13/pos = Vector2(0, -2)
+blend_point_13/name = &"ranger_run_bwd"
+blend_point_14/node = SubResource("AnimationNodeAnimation_pnj0y")
+blend_point_14/pos = Vector2(-1, -1)
+blend_point_14/name = &"ranger_run_bwdLeft"
+blend_point_15/node = SubResource("AnimationNodeAnimation_ga8vp")
+blend_point_15/pos = Vector2(-2, 0)
+blend_point_15/name = &"ranger_run_left"
+blend_point_16/node = SubResource("AnimationNodeAnimation_22b1n")
+blend_point_16/pos = Vector2(-1, 1)
+blend_point_16/name = &"ranger_run_fwdLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hokit"]
+animation = &"ranger_idle"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_m4kde"]
+xfade_time = 0.3
+input_0/name = "turn_left"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "turn_right"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "idle"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r7exf"]
+animation = &"ranger_turn_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vubr2"]
+animation = &"ranger_turn_right"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_hokit"]
+graph_offset = Vector2(-513.63635, 144)
+nodes/output/position = Vector2(460, 220)
+nodes/TurnLeft/node = SubResource("AnimationNodeAnimation_r7exf")
+nodes/TurnLeft/position = Vector2(-260, 60)
+nodes/TurnRight/node = SubResource("AnimationNodeAnimation_vubr2")
+nodes/TurnRight/position = Vector2(-260, 260)
+nodes/Transition/node = SubResource("AnimationNodeTransition_m4kde")
+nodes/Transition/position = Vector2(200, 200)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_hokit")
+nodes/Idle/position = Vector2(-240, 460)
+node_connections = [&"output", 0, &"Transition", &"Transition", 0, &"TurnLeft", &"Transition", 1, &"TurnRight", &"Transition", 2, &"Idle"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4gtrb"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_e60rd"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vrt3y"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_igfa6"]
+xfade_time = 0.3
+xfade_curve = ExtResource("3_fmrh3")
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r7exf"]
+xfade_time = 0.3
+xfade_curve = ExtResource("3_fmrh3")
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hokit"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7tjm6"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_05exj"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mbk8g"]
+xfade_time = 0.4
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6up84"]
+xfade_time = 0.4
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bx5br"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_d2rsb"]
+states/Airborne/node = SubResource("AnimationNodeBlendTree_e013l")
+states/Airborne/position = Vector2(709, 10)
+states/Crouch/node = SubResource("AnimationNodeBlendSpace2D_1t06j")
+states/Crouch/position = Vector2(381, -78)
+states/CrouchIdle/node = SubResource("AnimationNodeBlendTree_vubr2")
+states/CrouchIdle/position = Vector2(709, -78)
+states/Stance/node = SubResource("AnimationNodeBlendSpace2D_ga8vp")
+states/Stance/position = Vector2(381, 100)
+states/StanceIdle/node = SubResource("AnimationNodeBlendTree_hokit")
+states/StanceIdle/position = Vector2(709, 100)
+transitions = ["Start", "Stance", SubResource("AnimationNodeStateMachineTransition_4gtrb"), "Stance", "StanceIdle", SubResource("AnimationNodeStateMachineTransition_e60rd"), "StanceIdle", "Stance", SubResource("AnimationNodeStateMachineTransition_vrt3y"), "Stance", "Crouch", SubResource("AnimationNodeStateMachineTransition_igfa6"), "Crouch", "Stance", SubResource("AnimationNodeStateMachineTransition_r7exf"), "Crouch", "CrouchIdle", SubResource("AnimationNodeStateMachineTransition_hokit"), "CrouchIdle", "Crouch", SubResource("AnimationNodeStateMachineTransition_7tjm6"), "Stance", "Airborne", SubResource("AnimationNodeStateMachineTransition_05exj"), "Airborne", "Stance", SubResource("AnimationNodeStateMachineTransition_mbk8g"), "Airborne", "StanceIdle", SubResource("AnimationNodeStateMachineTransition_6up84"), "StanceIdle", "Airborne", SubResource("AnimationNodeStateMachineTransition_bx5br")]
+graph_offset = Vector2(-20, -127)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_126ht"]
+radius = 0.22216797
+height = 1.7930298
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0nucj"]
+_data = {
+&"ranger_APose": ExtResource("5_05exj"),
+&"ranger_CHARAction": ExtResource("6_mbk8g"),
+&"ranger_climb": ExtResource("7_6up84"),
+&"ranger_crouch_bwd": ExtResource("8_bx5br"),
+&"ranger_crouch_bwdLeft": ExtResource("9_22ejl"),
+&"ranger_crouch_bwdRight": ExtResource("10_6fr87"),
+&"ranger_crouch_fwd": ExtResource("11_lib6l"),
+&"ranger_crouch_fwdLeft": ExtResource("12_xvnwi"),
+&"ranger_crouch_fwdRight": ExtResource("13_er6o6"),
+&"ranger_crouch_idle": ExtResource("14_8keo4"),
+&"ranger_crouch_left": ExtResource("15_tfrh1"),
+&"ranger_crouch_right": ExtResource("16_5pcu1"),
+&"ranger_idle": ExtResource("17_b3bag"),
+&"ranger_jump": ExtResource("18_gauoi"),
+&"ranger_jump_falling": ExtResource("19_dbwk8"),
+&"ranger_jump_idle": ExtResource("20_d7em2"),
+&"ranger_jump_idle_end": ExtResource("21_536d2"),
+&"ranger_jump_idle_end_hard": ExtResource("22_8fdac"),
+&"ranger_jump_idle_full": ExtResource("23_g5u7i"),
+&"ranger_jump_idle_start": ExtResource("24_e013l"),
+&"ranger_jump_land_hard": ExtResource("25_tdxpr"),
+&"ranger_jump_land_normal": ExtResource("26_fq7qi"),
+&"ranger_jump_run_bwdLeft_end": ExtResource("27_4yg3l"),
+&"ranger_jump_run_bwdLeft_full": ExtResource("28_0fq17"),
+&"ranger_jump_run_bwdLeft_loop": ExtResource("29_061cq"),
+&"ranger_jump_run_bwdLeft_start": ExtResource("30_tpeoq"),
+&"ranger_jump_run_bwdRight_end": ExtResource("31_vbluq"),
+&"ranger_jump_run_bwdRight_full": ExtResource("32_lpk5n"),
+&"ranger_jump_run_bwdRight_loop": ExtResource("33_qj276"),
+&"ranger_jump_run_bwdRight_start": ExtResource("34_bwk0i"),
+&"ranger_jump_run_bwd_end": ExtResource("35_dffjd"),
+&"ranger_jump_run_bwd_full": ExtResource("36_tftv0"),
+&"ranger_jump_run_bwd_loop": ExtResource("37_uxknx"),
+&"ranger_jump_run_bwd_start": ExtResource("38_0fmao"),
+&"ranger_jump_run_end": ExtResource("39_xkkxq"),
+&"ranger_jump_run_fwdLeft_end": ExtResource("40_4h10c"),
+&"ranger_jump_run_fwdLeft_full": ExtResource("41_6x1wm"),
+&"ranger_jump_run_fwdLeft_loop": ExtResource("42_3cnue"),
+&"ranger_jump_run_fwdLeft_start": ExtResource("43_iuv8p"),
+&"ranger_jump_run_fwdRight_end": ExtResource("44_4syg6"),
+&"ranger_jump_run_fwdRight_full": ExtResource("45_4yret"),
+&"ranger_jump_run_fwdRight_loop": ExtResource("46_rrux8"),
+&"ranger_jump_run_fwdRight_start": ExtResource("47_vaqdd"),
+&"ranger_jump_run_fwd_end": ExtResource("48_gej15"),
+&"ranger_jump_run_fwd_full": ExtResource("49_lwstr"),
+&"ranger_jump_run_fwd_loop": ExtResource("50_hdorp"),
+&"ranger_jump_run_fwd_start": ExtResource("51_s6ai2"),
+&"ranger_jump_run_left_end": ExtResource("52_pg42h"),
+&"ranger_jump_run_left_full": ExtResource("53_d2j0j"),
+&"ranger_jump_run_left_loop": ExtResource("54_li7y7"),
+&"ranger_jump_run_left_start": ExtResource("55_rbrb6"),
+&"ranger_jump_run_loop": ExtResource("56_yw6j1"),
+&"ranger_jump_run_right_end": ExtResource("57_ohbjx"),
+&"ranger_jump_run_right_full": ExtResource("58_lxvpk"),
+&"ranger_jump_run_right_loop": ExtResource("59_67qow"),
+&"ranger_jump_run_right_start": ExtResource("60_oxstr"),
+&"ranger_jump_run_start": ExtResource("61_h2e6f"),
+&"ranger_jump_run_startFall": ExtResource("62_gowq8"),
+&"ranger_jump_start_loop": ExtResource("63_amyj3"),
+&"ranger_jump_walk_bwdLeft_end": ExtResource("64_aqrlb"),
+&"ranger_jump_walk_bwdLeft_full": ExtResource("65_a3625"),
+&"ranger_jump_walk_bwdLeft_loop": ExtResource("66_nv3de"),
+&"ranger_jump_walk_bwdLeft_start": ExtResource("67_bo6sq"),
+&"ranger_jump_walk_bwdRight_end": ExtResource("68_jit7t"),
+&"ranger_jump_walk_bwdRight_full": ExtResource("69_vx61m"),
+&"ranger_jump_walk_bwdRight_loop": ExtResource("70_t7dnj"),
+&"ranger_jump_walk_bwdRight_start": ExtResource("71_y380l"),
+&"ranger_jump_walk_bwd_end": ExtResource("72_etj33"),
+&"ranger_jump_walk_bwd_full": ExtResource("73_ogycw"),
+&"ranger_jump_walk_bwd_loop": ExtResource("74_evwri"),
+&"ranger_jump_walk_bwd_start": ExtResource("75_5qhay"),
+&"ranger_jump_walk_fwdLeft_end": ExtResource("76_4k7xu"),
+&"ranger_jump_walk_fwdLeft_full": ExtResource("77_fs78x"),
+&"ranger_jump_walk_fwdLeft_loop": ExtResource("78_hol3a"),
+&"ranger_jump_walk_fwdLeft_start": ExtResource("79_q4v4v"),
+&"ranger_jump_walk_fwdRight_end": ExtResource("80_1oh3l"),
+&"ranger_jump_walk_fwdRight_full": ExtResource("81_s025n"),
+&"ranger_jump_walk_fwdRight_loop": ExtResource("82_blfed"),
+&"ranger_jump_walk_fwdRight_start": ExtResource("83_yb86v"),
+&"ranger_jump_walk_fwd_end": ExtResource("84_j24tj"),
+&"ranger_jump_walk_fwd_full": ExtResource("85_yrpxq"),
+&"ranger_jump_walk_fwd_loop": ExtResource("86_c6goy"),
+&"ranger_jump_walk_fwd_start": ExtResource("87_laixe"),
+&"ranger_jump_walk_left_end": ExtResource("88_1a4xa"),
+&"ranger_jump_walk_left_full": ExtResource("89_yhttr"),
+&"ranger_jump_walk_left_loop": ExtResource("90_yfic5"),
+&"ranger_jump_walk_left_start": ExtResource("91_prvi1"),
+&"ranger_jump_walk_right_end": ExtResource("92_fkayj"),
+&"ranger_jump_walk_right_full": ExtResource("93_d82x0"),
+&"ranger_jump_walk_right_loop": ExtResource("94_8s3b1"),
+&"ranger_jump_walk_right_start": ExtResource("95_n10wq"),
+&"ranger_mantle_1m": ExtResource("96_6jhc0"),
+&"ranger_run_bwd": ExtResource("97_hjtcm"),
+&"ranger_run_bwdLeft": ExtResource("98_ffred"),
+&"ranger_run_bwdRight": ExtResource("99_wyqdj"),
+&"ranger_run_fwd": ExtResource("100_wurrb"),
+&"ranger_run_fwdLeft": ExtResource("101_2xwc6"),
+&"ranger_run_fwdRight": ExtResource("102_q6mvt"),
+&"ranger_run_left": ExtResource("103_j1o25"),
+&"ranger_run_right": ExtResource("104_5kkpe"),
+&"ranger_startCrouch": ExtResource("105_r3y42"),
+&"ranger_startStand": ExtResource("106_leukv"),
+&"ranger_turn_left": ExtResource("107_pdb0h"),
+&"ranger_turn_right": ExtResource("108_0tdxm"),
+&"ranger_walk_bwd": ExtResource("109_3xre0"),
+&"ranger_walk_bwdLeft": ExtResource("110_6qvgg"),
+&"ranger_walk_bwdRight": ExtResource("111_qdcfs"),
+&"ranger_walk_fwd": ExtResource("112_vurlg"),
+&"ranger_walk_fwdLeft": ExtResource("113_efeyr"),
+&"ranger_walk_fwdRight": ExtResource("114_kuj02"),
+&"ranger_walk_left": ExtResource("115_mq5ct"),
+&"ranger_walk_right": ExtResource("116_bwges")
+}
+
+[sub_resource type="Resource" id="Resource_g1x3c"]
+script = ExtResource("11_4gtrb")
+metadata/_custom_type_script = "uid://bn47f2an2586p"
+
+[node name="Character" type="CharacterBody3D" unique_id=1181081685 node_paths=PackedStringArray("SharedData", "CurrentHsm", "Camera", "Tree", "Pivot", "Collider")]
+script = ExtResource("1_xhlcg")
+SharedData = NodePath("Shared")
+CurrentHsm = NodePath("BodyHSM")
+Camera = NodePath("CameraRig")
+Tree = NodePath("AnimationTree")
+Pivot = NodePath("Pivot")
+Collider = NodePath("CollisionShape3D")
+Standing = SubResource("Resource_126ht")
+Crouching = SubResource("Resource_d2rsb")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1877685986]
+unique_name_in_owner = true
+root_node = NodePath("%Pivot")
+tree_root = SubResource("AnimationNodeStateMachine_d2rsb")
+anim_player = NodePath("../Pivot/AnimationPlayer")
+parameters/Airborne/jump_start/blend_position = Vector2(0, 0)
+parameters/Airborne/Transition/current_state = "jump_end_hard"
+parameters/Airborne/Transition/transition_request = ""
+parameters/Airborne/Transition/current_index = 3
+parameters/Airborne/jump_end/blend_position = Vector2(0, 0)
+parameters/Crouch/blend_position = Vector2(-0.0016155243, 0.0028653145)
+parameters/CrouchIdle/Transition/current_state = "idle"
+parameters/CrouchIdle/Transition/transition_request = ""
+parameters/CrouchIdle/Transition/current_index = 2
+parameters/Stance/blend_position = Vector2(0, -0.005730629)
+parameters/StanceIdle/Transition/current_state = "idle"
+parameters/StanceIdle/Transition/transition_request = ""
+parameters/StanceIdle/Transition/current_index = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1306491426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89563584, 0)
+shape = SubResource("CapsuleShape3D_126ht")
+
+[node name="Pivot" parent="." unique_id=82807457 instance=ExtResource("1_jq1i7")]
+unique_name_in_owner = true
+
+[node name="Skeleton3D" parent="Pivot/Ranger_CHAR" parent_id_path=PackedInt32Array(82807457, 1987125343) index="0" unique_id=1412823943]
+bones/0/position = Vector3(-0.0022033441, 0.86224496, -0.0050219283)
+bones/0/rotation = Quaternion(-0.031361833, -0.29210058, -0.019762162, 0.9556689)
+bones/1/rotation = Quaternion(0.47664708, -0.057273954, -0.8584847, 0.18036418)
+bones/2/rotation = Quaternion(-6.038151e-08, 9.248263e-07, -0.12795821, 0.9917796)
+bones/3/rotation = Quaternion(-4.3649823e-08, -6.507606e-08, -0.17429826, 0.984693)
+bones/4/rotation = Quaternion(0.0043007196, -0.012910084, 0.57403076, 0.81872076)
+bones/5/rotation = Quaternion(-5.735026e-07, -3.2330811e-07, 0.26242337, 0.9649529)
+bones/6/rotation = Quaternion(-1.7797902e-06, -1.9841613e-07, 0.9933116, -0.11546484)
+bones/7/rotation = Quaternion(-0.013424415, 5.6627028e-09, 0.02299399, 0.9996455)
+bones/8/position = Vector3(-3.296882e-07, 0.078965254, -3.213063e-08)
+bones/8/rotation = Quaternion(0.03409624, -2.766875e-08, 0.01704989, 0.9992731)
+bones/9/position = Vector3(6.519258e-09, 0.0777589, -9.313226e-10)
+bones/9/rotation = Quaternion(0.075993255, 0.1551377, -0.034595896, 0.9843579)
+bones/10/position = Vector3(6.9849193e-09, 0.07778535, 7.21775e-09)
+bones/10/rotation = Quaternion(0.012228868, -2.4591492e-08, -0.0067019453, 0.9999028)
+bones/11/position = Vector3(5.424954e-08, 0.07774782, 1.3708518e-07)
+bones/11/rotation = Quaternion(-0.023417985, 0.044690214, -0.020840902, 0.99850893)
+bones/12/rotation = Quaternion(0.06389265, 0.09104947, 0.0057923463, 0.99377775)
+bones/15/rotation = Quaternion(0.018002765, 0.00013179195, -0.007312657, 0.99981123)
+bones/17/rotation = Quaternion(-0.61536765, -0.29108247, -0.3901675, 0.61997014)
+bones/18/rotation = Quaternion(-0.22338885, 0.6708938, -0.54292035, 0.45303038)
+bones/19/rotation = Quaternion(0.23932444, -2.9745806e-08, 2.070388e-08, 0.97093976)
+bones/20/rotation = Quaternion(9.685755e-08, -4.645366e-08, 3.924579e-08, 1)
+bones/21/rotation = Quaternion(0.5795297, 0.81118405, -0.0742819, -0.024660653)
+bones/22/rotation = Quaternion(4.279082e-08, -2.9695946e-07, 0.55340475, 0.8329125)
+bones/23/rotation = Quaternion(2.175813e-06, 2.5930165e-06, 0.58467925, 0.8112647)
+bones/24/rotation = Quaternion(0.5319077, 0.83716995, -0.04822114, -0.11787924)
+bones/25/rotation = Quaternion(-1.3442198e-07, 2.4236272e-08, 0.5546404, 0.83209014)
+bones/26/rotation = Quaternion(-8.230478e-07, -2.2138513e-06, 0.64869046, 0.76105237)
+bones/27/rotation = Quaternion(0.5726326, 0.8126552, -0.09497106, 0.05161202)
+bones/28/rotation = Quaternion(1.8039425e-07, 3.610231e-07, 0.55158144, 0.83412105)
+bones/29/rotation = Quaternion(5.2300453e-07, 8.9928295e-07, 0.59591013, 0.8030512)
+bones/30/rotation = Quaternion(0.5410438, 0.8224297, -0.122632116, 0.12586674)
+bones/31/rotation = Quaternion(-2.7403006e-08, -7.0428945e-07, 0.5777591, 0.81620747)
+bones/32/rotation = Quaternion(1.3971176e-06, 2.004937e-06, 0.5753378, 0.8179159)
+bones/33/position = Vector3(0.0022735463, 0.01556605, 0.029953891)
+bones/33/rotation = Quaternion(-0.11888601, -0.59354377, -0.37962854, 0.69961)
+bones/34/rotation = Quaternion(2.3460981e-07, 2.4303329e-06, 0.15788552, 0.9874575)
+bones/35/rotation = Quaternion(-1.7350322e-07, -4.453989e-06, -0.12610443, 0.99201703)
+bones/37/rotation = Quaternion(7.823111e-08, -1.1765593e-07, 3.266027e-07, 1)
+bones/37/scale = Vector3(1.0000001, 1.0000002, 1.0000001)
+bones/38/rotation = Quaternion(1.7136334e-07, -7.473708e-08, 4.4443453e-07, 1)
+bones/38/scale = Vector3(0.99999976, 0.99999976, 0.99999994)
+bones/39/rotation = Quaternion(7.19712e-08, -0.14183073, 2.3620035e-07, 0.98989093)
+bones/40/rotation = Quaternion(-2.7368738e-09, -0.07109522, -4.0549367e-07, 0.99746954)
+bones/41/rotation = Quaternion(-0.22338887, 0.6708937, -0.54292035, 0.45303035)
+bones/42/rotation = Quaternion(0.23932447, 1.2708254e-08, 7.558096e-08, 0.97093976)
+bones/43/rotation = Quaternion(2.9802322e-08, -1.292605e-08, 8.7674564e-08, 1)
+bones/44/rotation = Quaternion(-0.61536765, 0.29108247, 0.39016753, 0.61997014)
+bones/45/rotation = Quaternion(-0.21468656, -0.673729, 0.53701127, 0.4600195)
+bones/46/rotation = Quaternion(0.2393244, -4.844744e-09, -1.040509e-07, 0.97093976)
+bones/47/rotation = Quaternion(7.4505735e-09, -1.5013633e-08, -4.7627694e-08, 1)
+bones/48/rotation = Quaternion(-0.57952964, 0.811184, -0.074281946, 0.024660645)
+bones/49/rotation = Quaternion(5.0786266e-08, 2.891352e-07, -0.55340475, 0.83291245)
+bones/50/rotation = Quaternion(2.2054821e-06, -2.5921786e-06, -0.58467925, 0.8112647)
+bones/51/rotation = Quaternion(-0.5319077, 0.83716995, -0.048221134, 0.11787924)
+bones/52/rotation = Quaternion(-1.2796392e-07, 2.4579094e-08, -0.5546404, 0.83209014)
+bones/53/rotation = Quaternion(-7.862429e-07, 2.2461295e-06, -0.64869046, 0.76105237)
+bones/54/rotation = Quaternion(-0.5726328, 0.8126552, -0.094971076, -0.051612027)
+bones/55/rotation = Quaternion(1.6040727e-07, -3.5584074e-07, -0.5515815, 0.8341211)
+bones/56/rotation = Quaternion(5.268502e-07, -8.795031e-07, -0.59591025, 0.80305105)
+bones/57/rotation = Quaternion(-0.54104376, 0.8224298, -0.12263213, -0.12586671)
+bones/58/rotation = Quaternion(-2.8796602e-08, 7.0121035e-07, -0.57775915, 0.8162074)
+bones/59/rotation = Quaternion(1.412568e-06, -2.0035043e-06, -0.57533777, 0.817916)
+bones/60/position = Vector3(-0.0022735286, 0.0155660715, 0.029954117)
+bones/60/rotation = Quaternion(-0.11888604, 0.59354377, 0.37962854, 0.69961)
+bones/61/rotation = Quaternion(2.402811e-07, -2.3870473e-06, -0.15788557, 0.9874574)
+bones/62/rotation = Quaternion(-1.8155585e-07, 4.439274e-06, 0.1261044, 0.99201703)
+bones/64/rotation = Quaternion(3.725289e-08, 1.5210471e-08, -3.7410013e-07, 1)
+bones/65/rotation = Quaternion(1.6950071e-07, 1.13852636e-07, -5.114897e-07, 1)
+bones/66/rotation = Quaternion(3.168448e-08, -0.009975239, -1.8727972e-07, 0.99995023)
+bones/67/rotation = Quaternion(-7.593234e-08, -0.0049847853, -2.1203384e-06, 0.9999876)
+bones/67/scale = Vector3(1.0000002, 1.0000002, 1.0000001)
+bones/68/rotation = Quaternion(-0.2146866, -0.67372894, 0.53701115, 0.46001953)
+bones/69/rotation = Quaternion(0.23932439, -2.2600096e-08, -5.1733878e-08, 0.97093976)
+bones/70/rotation = Quaternion(2.048909e-08, 1.47886965e-08, -6.9979436e-08, 1)
+bones/71/rotation = Quaternion(0.008613366, 0.24996167, -0.2287832, 0.9407993)
+bones/71/scale = Vector3(0.9999998, 1.0000002, 1.0000002)
+bones/73/rotation = Quaternion(0.008613427, -0.24996181, 0.22878323, 0.9407992)
+bones/73/scale = Vector3(1.0000001, 1, 1)
+bones/75/position = Vector3(7.5772523e-06, 0.16112198, -0.1271065)
+bones/75/rotation = Quaternion(0.1034181, -3.9788e-05, 0.00012807595, 0.994638)
+bones/76/position = Vector3(0.092254296, 0.15883012, -0.116086304)
+bones/76/rotation = Quaternion(0.10324453, -0.0010028746, -0.05844464, 0.99293697)
+bones/77/position = Vector3(0.0468659, 0.1613026, -0.12545444)
+bones/77/rotation = Quaternion(0.09683133, -0.10360439, -0.016774608, 0.98975176)
+bones/78/position = Vector3(-0.092236646, 0.15878613, -0.116116464)
+bones/78/rotation = Quaternion(0.10300832, 0.0010284339, 0.058478575, 0.9929595)
+bones/79/position = Vector3(-0.046845827, 0.16127828, -0.12546813)
+bones/79/rotation = Quaternion(0.096801296, 0.10351469, 0.01700914, 0.98976004)
+bones/80/position = Vector3(0.107332475, 0.050992876, 0.11760461)
+bones/80/rotation = Quaternion(-0.2268353, 0.008689088, -0.04837493, 0.9726922)
+bones/81/position = Vector3(1.3931071e-08, 0.07237307, -6.944188e-08)
+bones/81/rotation = Quaternion(-0.094776586, 0.002294429, -0.055503625, 0.9939474)
+bones/82/position = Vector3(-1.1021257e-08, 0.072407775, -8.1490725e-10)
+bones/82/rotation = Quaternion(-0.16045155, 3.8824506e-08, 0.017145503, 0.9868948)
+bones/83/position = Vector3(-3.2407115e-08, 0.07077453, -1.8478204e-07)
+bones/83/rotation = Quaternion(-0.3661387, 0.008180752, 0.073258616, 0.9276362)
+bones/84/position = Vector3(4.9330993e-09, 0.06828915, -1.626795e-07)
+bones/84/rotation = Quaternion(-0.38441208, 0.0063575595, 0.06331095, 0.92096627)
+bones/85/position = Vector3(-5.7205398e-08, 0.06978896, -5.7852958e-08)
+bones/85/rotation = Quaternion(-0.26027608, -0.0058787204, 9.823808e-05, 0.9655164)
+bones/86/position = Vector3(-0.107332446, 0.050992783, 0.11760465)
+bones/86/rotation = Quaternion(-0.2281383, -0.008898956, 0.05126883, 0.9722372)
+bones/87/position = Vector3(-2.9320972e-08, 0.07246661, 1.1264791e-07)
+bones/87/rotation = Quaternion(-0.09226765, -0.002335557, 0.05018278, 0.9944661)
+bones/88/position = Vector3(3.3792276e-08, 0.07235816, -2.2276936e-08)
+bones/88/rotation = Quaternion(-0.16192313, -2.6309866e-08, -0.014357202, 0.986699)
+bones/89/position = Vector3(-1.2456439e-08, 0.07074201, -1.10650944e-07)
+bones/89/rotation = Quaternion(-0.3662426, -0.008093607, -0.07303468, 0.9276135)
+bones/90/position = Vector3(3.7405698e-08, 0.0682619, -7.4868694e-08)
+bones/90/rotation = Quaternion(-0.38421834, -0.006192806, -0.06311895, 0.9210613)
+bones/91/position = Vector3(-1.0294025e-07, 0.06976174, -1.2507292e-07)
+bones/91/rotation = Quaternion(-0.260118, 0.0058765416, -9.29958e-06, 0.96555895)
+bones/93/rotation = Quaternion(-0.6406059, 0.29937273, 0.6406059, 0.29937264)
+bones/95/rotation = Quaternion(0.6406059, 0.29937273, 0.6406059, -0.29937264)
+bones/96/rotation = Quaternion(0.7172493, 0.012567446, 0.69411224, 0.060031578)
+bones/97/rotation = Quaternion(2.3467985e-09, -9.702254e-07, 0.117721215, 0.99304676)
+bones/98/rotation = Quaternion(7.1387994e-08, 1.0218555e-07, 0.16275506, 0.98666656)
+bones/99/rotation = Quaternion(0.022503527, 0.07397122, -0.65138537, 0.7547973)
+bones/100/rotation = Quaternion(-5.546109e-07, 3.2794063e-07, -0.26242343, 0.9649528)
+bones/101/rotation = Quaternion(1.7994001e-06, -1.3193997e-07, 0.99397063, 0.10964677)
+bones/103/position = Vector3(-0.15133409, 0.9505383, 0.025218703)
+bones/103/rotation = Quaternion(-0.019221269, 0.16586652, -0.031696185, 0.9854513)
+bones/104/position = Vector3(-0.14742815, 0.95331323, -0.09918304)
+bones/104/rotation = Quaternion(-0.03136182, -0.29210064, -0.019762108, 0.9556689)
+bones/105/position = Vector3(0.10000829, 0.030920802, 0.3368248)
+bones/105/rotation = Quaternion(-0.49999982, 0.5000002, 0.5000002, -0.49999988)
+bones/106/rotation = Quaternion(6.4914855e-07, 1.0947546e-11, 1.5653495e-05, 1)
+bones/108/position = Vector3(-0.22025347, 0.030920863, -0.024830922)
+bones/108/rotation = Quaternion(0.2996207, 0.29962122, 0.6404899, 0.64049)
+bones/109/rotation = Quaternion(6.634512e-07, 6.5659767e-09, -1.5646045e-05, 1)
+
+[node name="AnimationPlayer" parent="Pivot" index="1" unique_id=26401146]
+libraries/ranger = SubResource("AnimationLibrary_0nucj")
+
+[node name="BodyHSM" type="Node" parent="." unique_id=106385070 node_paths=PackedStringArray("InitialState")]
+script = ExtResource("3_74pxd")
+InitialState = NodePath("Grounded/Idle/Still")
+
+[node name="Grounded" type="Node" parent="BodyHSM" unique_id=1349480920]
+script = ExtResource("5_sd8wt")
+
+[node name="Idle" type="Node" parent="BodyHSM/Grounded" unique_id=1887662379]
+script = ExtResource("6_edx4p")
+
+[node name="Still" type="Node" parent="BodyHSM/Grounded/Idle" unique_id=961705528]
+script = ExtResource("8_22b1n")
+
+[node name="TurnInPlace" type="Node" parent="BodyHSM/Grounded/Idle" unique_id=2008421830]
+script = ExtResource("9_m4kde")
+
+[node name="Move" type="Node" parent="BodyHSM/Grounded" unique_id=918250511]
+script = ExtResource("8_ga8vp")
+
+[node name="Airborne" type="Node" parent="BodyHSM" unique_id=433833490]
+script = ExtResource("11_d1s81")
+
+[node name="JumpStart" type="Node" parent="BodyHSM/Airborne" unique_id=1636875157]
+script = ExtResource("11_fmrh3")
+
+[node name="Fall" type="Node" parent="BodyHSM/Airborne" unique_id=965612112]
+script = ExtResource("12_fmrh3")
+
+[node name="Land" type="Node" parent="BodyHSM/Airborne" unique_id=1382559986]
+script = ExtResource("10_jx7c6")
+
+[node name="Mantle" type="Node" parent="BodyHSM" unique_id=871988]
+
+[node name="Shared" type="Node" parent="." unique_id=1020785172]
+script = ExtResource("4_xhlcg")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=457907300 node_paths=PackedStringArray("Target", "CameraPivot", "Camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5763602, 0)
+script = ExtResource("10_ga8vp")
+Target = NodePath("..")
+CameraPivot = NodePath("CameraPivot")
+Camera = NodePath("CameraPivot/Camera3D")
+DefaultProfile = SubResource("Resource_g1x3c")
+
+[node name="CameraPivot" type="SpringArm3D" parent="CameraRig" unique_id=1933269394]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/CameraPivot" unique_id=558527673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+current = true
+
+[editable path="Pivot"]

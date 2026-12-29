@@ -64,6 +64,15 @@ mesh = SubResource("BoxMesh_126ht")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D4/StaticBody3D" unique_id=1052803527]
 shape = SubResource("ConcavePolygonShape3D_ig7tw")
 
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1374115425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8781701, 1.9912922, -0.29579067)
+mesh = SubResource("BoxMesh_126ht")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D5" unique_id=1396526083]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D5/StaticBody3D" unique_id=827410708]
+shape = SubResource("ConcavePolygonShape3D_ig7tw")
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=207361807]
 transform = Transform3D(0.8660255, -0.34998995, 0.35708103, -3.790723e-08, 0.7141623, 0.6999802, -0.49999982, -0.60620075, 0.61848277, 0, 0.14650583, 0.042681694)
 shadow_enabled = true

@@ -10,6 +10,7 @@ public partial class Player : CharacterBody3D
     [Export] public AnimationTree Tree;
     [Export] public Node3D Pivot;
     [Export] public CollisionShape3D Collider;
+    [Export] public ShapeCast3D CeilingCheck;
     [ExportCategory("Resources")]
     [Export] public LocomotionProfile Standing;
     [Export] public LocomotionProfile Crouching;
@@ -49,15 +50,6 @@ public partial class Player : CharacterBody3D
         CurrentHsm.WriteAnimation();
     }
 
-    public override void _Input(InputEvent @event)
-    {
-        foreach (StringName action in InputMap.GetActions())
-        {
-            if (@event.IsActionPressed(action))
-                GD.Print(action);
-        }
-    }
-
     void SampleInput()
     {
         SharedData.MoveDirection = Input.GetVector("move_right", "move_left", "move_backward", "move_forward");
@@ -65,5 +57,22 @@ public partial class Player : CharacterBody3D
         SharedData.IsCrouchHeld = Input.IsActionPressed("crouch");
         SharedData.IsJumpPressed = Input.IsActionJustPressed("jump");
         SharedData.CamYaw = Camera.Yaw;
+    }
+
+    //helper functions
+
+    public bool CeilingClear()
+    {
+        CeilingCheck.ForceShapecastUpdate();
+        return !CeilingCheck.IsColliding();
+    }
+
+    public void SetStance(bool crouch)
+    {
+        SharedData.IsCrouched = crouch;
+        SharedData.Profile = crouch ? Crouching : Standing;
+        var capsule = (CapsuleShape3D)Collider.Shape;
+        capsule.Height = SharedData.Profile.HitboxHeight;
+        Collider.Position = new Vector3(0, capsule.Height * 0.5f, 0);
     }
 }

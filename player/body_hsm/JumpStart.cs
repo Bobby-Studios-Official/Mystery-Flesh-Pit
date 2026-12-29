@@ -29,10 +29,8 @@ public partial class JumpStart : State
         }
     }
 
-    /*
     public override State CheckTransition()
         => _fired && (SharedData.DesiredVelocity.Y <= 0f) ? CurrentHSM.Get<Fall>() : null;
-    */
     
     public override void Animate()
     {
